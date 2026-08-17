@@ -1,6 +1,9 @@
+import Footer from "./components/layouts/Footer";
 import Header from "./components/layouts/Header";
 import About from "./components/sections/About";
+import Experience from "./components/sections/Experience";
 import Hero from "./components/sections/Hero";
+import Skills from "./components/sections/Skills";
 
 export default function Home() {
   return (
@@ -9,7 +12,10 @@ export default function Home() {
       <main className="relative z-1">
         <Hero />
         <About />
+        <Experience />
+        <Skills />
       </main>
+      <Footer />
     </>    
   );
 }
