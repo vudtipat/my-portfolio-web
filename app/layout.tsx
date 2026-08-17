@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Inter } from "next/font/google";
+import BackgroundEffects from "@/app/components/effects/BackgroundEffects";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -43,12 +44,17 @@ export default function RootLayout({
       lang="en"
       className={`scroll-smooth ${spaceGrotesk.variable} ${inter.variable}`}
       data-theme="dark"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="overflow-x-hidden cursor-default font-body antialiased">
+      <body
+        className="overflow-x-hidden cursor-default font-body antialiased"
+        style={{ background: "var(--bg-primary)", color: "var(--content-primary)" }}
+      >
+        <BackgroundEffects />
         {children}
       </body>
     </html>
