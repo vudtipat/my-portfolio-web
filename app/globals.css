@@ -1,26 +1,457 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* =========================================================
+   Design tokens — mirrors resume.html's tailwind.config()
+   theme.extend + the :root / [data-theme] CSS variable blocks.
+   ========================================================= */
+@theme {
+  --color-base-primary: var(--bg-primary);
+  --color-base-secondary: var(--bg-secondary);
+
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-solid: var(--surface-solid);
+
+  --color-content-primary: var(--content-primary);
+  --color-content-secondary: var(--content-secondary);
+  --color-content-muted: var(--content-muted);
+
+  --color-border: var(--border-color);
+
+  --color-accent-blue: #4285f4;
+  --color-accent-red: #ea4335;
+  --color-accent-yellow: #fbbc04;
+  --color-accent-green: #34a853;
+  --color-accent-purple: #a855f7;
+  --color-accent-cyan: #06b6d4;
+
+  --font-heading: var(--font-space-grotesk), sans-serif;
+  --font-body: var(--font-inter), sans-serif;
+
+  --animate-orb-float: orbFloat 20s ease-in-out infinite;
+  --animate-dot-pulse: dotPulse 2s ease-in-out infinite;
+  --animate-pulse-glow: pulseGlow 2s ease-in-out infinite;
+  --animate-float-in-1: floatIn 1s ease-out 0.2s both;
+  --animate-float-in-2: floatIn 1s ease-out 0.4s both;
+  --animate-float-in-3: floatIn 1s ease-out 0.6s both;
+  --animate-float-in-4: floatIn 1s ease-out 0.8s both;
+  --animate-antigravity: antigravity 8s ease-in-out infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(30px, -40px) scale(1.05); }
+  50% { transform: translate(-20px, 20px) scale(0.95); }
+  75% { transform: translate(40px, 30px) scale(1.02); }
+}
+@keyframes dotPulse {
+  0%, 100% { background: #4285f4; box-shadow: 0 0 8px #4285f4; }
+  33% { background: #ea4335; box-shadow: 0 0 8px #ea4335; }
+  66% { background: #34a853; box-shadow: 0 0 8px #34a853; }
+}
+@keyframes pulseGlow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+@keyframes floatIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes antigravity {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-20px) rotate(5deg); }
+  50% { transform: translateY(-35px) rotate(-3deg); }
+  75% { transform: translateY(-15px) rotate(2deg); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.3); }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ===== Theme Variables ===== */
+:root,
+[data-theme="dark"] {
+  --bg-primary: #0a0a0f;
+  --bg-primary-rgb: 10, 10, 15;
+  --bg-secondary: #12121a;
+  --surface: rgba(255, 255, 255, 0.03);
+  --surface-hover: rgba(255, 255, 255, 0.06);
+  --surface-solid: #16161f;
+  --content-primary: #e8e8ef;
+  --content-secondary: #8888a0;
+  --content-muted: #55556a;
+  --border-color: rgba(255, 255, 255, 0.06);
+  --card-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 40px rgba(66, 133, 244, 0.12);
+  --nav-bg: rgba(10, 10, 15, 0.7);
+  --nav-bg-scroll: rgba(10, 10, 15, 0.9);
+  --tag-hover-bg: rgba(66, 133, 244, 0.08);
+  --orb-opacity: 0.3;
+  --star-opacity: 1;
+  --grain-opacity: 0.03;
+  --glow-intensity: 0.06;
+  --scrollbar-track: #0a0a0f;
+  --scrollbar-thumb: #55556a;
+}
+
+[data-theme="light"] {
+  --bg-primary: #f8f9fc;
+  --bg-primary-rgb: 248, 249, 252;
+  --bg-secondary: #eef0f5;
+  --surface: rgba(0, 0, 0, 0.03);
+  --surface-hover: rgba(0, 0, 0, 0.05);
+  --surface-solid: #ffffff;
+  --content-primary: #1a1a2e;
+  --content-secondary: #5a5a7a;
+  --content-muted: #9898b0;
+  --border-color: rgba(0, 0, 0, 0.08);
+  --card-shadow: 0 20px 60px rgba(0, 0, 0, 0.06), 0 0 40px rgba(66, 133, 244, 0.06);
+  --nav-bg: rgba(248, 249, 252, 0.75);
+  --nav-bg-scroll: rgba(248, 249, 252, 0.92);
+  --tag-hover-bg: rgba(66, 133, 244, 0.06);
+  --orb-opacity: 0.12;
+  --star-opacity: 0;
+  --grain-opacity: 0.015;
+  --glow-intensity: 0.12;
+  --scrollbar-track: #f8f9fc;
+  --scrollbar-thumb: #c0c0d0;
+}
+
+/* Transition everything on theme change */
+[data-theme] * {
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), sans-serif;
+  background: var(--bg-primary);
+  color: var(--content-primary);
+}
+
+/* Light theme stars replacement: subtle dots instead of white */
+[data-theme="light"] .star {
+  background: #c0c0d0;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+
+/* Grain overlay */
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Cursor glow */
+#cursor-glow {
+  background: radial-gradient(circle, rgba(66, 133, 244, var(--glow-intensity)), transparent 70%);
+  transform: translate(-50%, -50%);
+  transition: opacity 0.4s ease;
+}
+/* On light backgrounds a low-alpha glow barely registers (light-on-light).
+   Multiply blend + a bit more intensity makes it read as a soft cool shadow instead. */
+[data-theme="light"] #cursor-glow {
+  mix-blend-mode: multiply;
+}
+
+/* Floating orbs fade opacity on theme change */
+.orb-el {
+  transition: opacity 0.6s ease;
+}
+
+/* Selection */
+::selection {
+  background: rgba(66, 133, 244, 0.3);
+  color: white;
+}
+[data-theme="light"] ::selection {
+  background: rgba(66, 133, 244, 0.2);
+  color: #1a1a2e;
+}
+
+/* Timeline line (Experience section) */
+.timeline-line {
+  position: relative;
+  padding-left: 2.5rem;
+}
+.timeline-line::before {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  top: 0.75rem;
+  bottom: 0.75rem;
+  width: 2px;
+  background: linear-gradient(to bottom, #4285f4, #a855f7, #34a853);
+  border-radius: 1px;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #4285f4, #a855f7, #06b6d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Stat gradient */
+.stat-gradient {
+  background: linear-gradient(135deg, #4285f4, #a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Card shimmer (top-edge highlight on hover) */
+.card-shimmer {
+  position: relative;
+}
+.card-shimmer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.card-shimmer:hover::before {
+  opacity: 1;
+}
+[data-theme="light"] .card-shimmer::before {
+  background: linear-gradient(90deg, transparent, rgba(66, 133, 244, 0.15), transparent);
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Nav link underline */
+.nav-link {
+  color: var(--content-secondary);
+}
+.nav-link:hover,
+.nav-link.active {
+  color: var(--content-primary);
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #4285f4;
+  transition: width 0.3s ease;
+  border-radius: 1px;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Skill chip hover colors */
+.skill-blue:hover { border-color: #4285f4 !important; background: rgba(66, 133, 244, 0.1) !important; }
+.skill-purple:hover { border-color: #a855f7 !important; background: rgba(168, 85, 247, 0.1) !important; }
+.skill-green:hover { border-color: #34a853 !important; background: rgba(52, 168, 83, 0.1) !important; }
+.skill-red:hover { border-color: #ea4335 !important; background: rgba(234, 67, 53, 0.1) !important; }
+.skill-yellow:hover { border-color: #fbbc04 !important; background: rgba(251, 188, 4, 0.1) !important; }
+.skill-cyan:hover { border-color: #06b6d4 !important; background: rgba(6, 182, 212, 0.1) !important; }
+
+/* Project preview gradients */
+.preview-blue { background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); }
+.preview-purple { background: linear-gradient(135deg, #1a0a2e, #2d1b69, #5b2c8e); }
+.preview-green { background: linear-gradient(135deg, #0a2e1a, #1b6940, #2c8e5b); }
+.preview-yellow { background: linear-gradient(135deg, #2e2408, #6b4f0f, #8e6b1f); }
+.preview-red { background: linear-gradient(135deg, #2e0a0a, #6b1f1f, #8e2c2c); }
+[data-theme="light"] .preview-blue { background: linear-gradient(135deg, #dbe8ff, #b6d0ff, #8db8ff); }
+[data-theme="light"] .preview-purple { background: linear-gradient(135deg, #ede0ff, #d4b8ff, #c09dff); }
+[data-theme="light"] .preview-green { background: linear-gradient(135deg, #d4f5e0, #a8e6c0, #7dd8a0); }
+[data-theme="light"] .preview-yellow { background: linear-gradient(135deg, #fff8d6, #ffee9c, #ffe066); }
+[data-theme="light"] .preview-red { background: linear-gradient(135deg, #ffe0e0, #ffb8b8, #ff9d9d); }
+
+/* Projects carousel */
+.carousel-track {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+.carousel-slide {
+  scroll-snap-align: start;
+}
+.carousel-nav-btn {
+  width: 2.75rem;
+  height: 2.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  color: var(--content-primary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1.1rem;
+}
+.carousel-nav-btn:hover {
+  border-color: #4285f4;
+  color: #4285f4;
+}
+.carousel-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.carousel-nav-btn:disabled:hover {
+  border-color: var(--border-color);
+  color: var(--content-primary);
+}
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--border-color);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+  border: none;
+}
+.carousel-dot.active {
+  width: 24px;
+  background: #4285f4;
+}
+
+/* Project detail modal — open/closed state is driven by Tailwind classes in
+   ProjectModal.tsx (opacity/pointer-events/scale), not a CSS .open switch. */
+#projectModalClose:hover {
+  border-color: #4285f4;
+  color: #4285f4;
+}
+.project-related-group {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-color);
+}
+.project-related-group h4 {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  color: #4285f4;
+  margin-bottom: 0.6rem;
+}
+.project-related-group ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.project-related-group li {
+  font-size: 0.83rem;
+  line-height: 1.55;
+  color: var(--content-secondary);
+  padding-left: 1.1rem;
+  position: relative;
+}
+.project-related-group li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: #4285f4;
+}
+.project-related-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+}
+.project-related-tags span {
+  font-size: 0.68rem;
+  font-weight: 500;
+  padding: 0.15rem 0.55rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border-color);
+  color: var(--content-muted);
+}
+
+/* Hamburger animation */
+.hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+
+/* ===== Theme Toggle ===== */
+.theme-toggle {
+  position: relative;
+  width: 56px;
+  height: 28px;
+  border-radius: 999px;
+  cursor: pointer;
+  border: 1px solid var(--border-color);
+  background: var(--surface);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-shrink: 0;
+}
+.theme-toggle:hover {
+  border-color: #4285f4;
+  box-shadow: 0 0 16px rgba(66, 133, 244, 0.15);
+}
+.theme-toggle .toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #4285f4;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  box-shadow: 0 2px 8px rgba(66, 133, 244, 0.3);
+}
+[data-theme="light"] .theme-toggle .toggle-thumb {
+  left: 31px;
+  background: #fbbc04;
+  box-shadow: 0 2px 8px rgba(251, 188, 4, 0.3);
+}
+
+/* Light theme: card solid bg */
+[data-theme="light"] .card-light-bg {
+  background: var(--surface-solid) !important;
+  border-color: var(--border-color) !important;
+}
+[data-theme="light"] .card-light-bg:hover {
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(66, 133, 244, 0.1) !important;
+}
+
+/* Light theme: tag bg */
+[data-theme="light"] .tag-period {
+  background: rgba(0, 0, 0, 0.04) !important;
+}
+
+/* Light theme: mobile menu */
+[data-theme="light"] #mobileMenu {
+  background: rgba(248, 249, 252, 0.97) !important;
 }
